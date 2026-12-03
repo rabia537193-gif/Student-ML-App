@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marks Predictor</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #1f2937;
+    }
+    p.subtitle {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #374151;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      margin-bottom: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    .error {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      border-radius: 6px;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Student Marks Predictor</h1>
+    <p class="subtitle">Enter study hours to predict expected marks.</p>
+
+    <form method="POST">
+      <label for="hours">Study Hours</label>
+      <input
+        type="number"
+        step="any"
+        id="hours"
+        name="hours"
+        placeholder="e.g., 5.5"
+        value="{{ hours_input if hours_input is not none else '' }}"
+        required
+      />
+      <button type="submit">Predict Marks</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if prediction is not none %}
+      <div class="result">
+        For <strong>{{ hours_input }}</strong> study hours, predicted marks:
+        <strong>{{ prediction }}</strong>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
